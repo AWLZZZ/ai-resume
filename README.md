@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Resume Optimizer (V3)
 
-## Getting Started
+一个基于 AI (Gemini 2.0/1.5) 的简历极速优化工具，帮助你精准匹配职位需求。
 
-First, run the development server:
+## 📁 项目结构
 
+- `frontend/`: 基于 Vue 3 + Vite + Tailwind CSS 的前端界面。
+- `backend/`: 基于 FastAPI + Python (venv) 的后端服务。
+
+## 🚀 快速启动
+
+### 1. 后端启动
+进入 `backend` 目录，使用项目自带的虚拟环境：
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd backend
+.\venv\Scripts\python.exe main.py
 ```
+*后端将运行在 http://127.0.0.1:8000*
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. 前端启动
+进入 `frontend` 目录：
+```bash
+cd frontend
+npm install
+npm run dev
+```
+*前端将运行在 http://127.0.0.1:5173*
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ 主要功能
+- **简历解析**：支持 .docx 文档和简历图片识别。
+- **AI 优化**：基于 Gemini 深度优化，自动匹配目标岗位 JD。
+- **历史记录**：云端同步（Supabase），随时找回优化版本。
+- **一键下载**：生成精美 Markdown 并可直接另存为 PDF。
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🔑 环境配置
+在 `backend` 目录下创建 `.env.local` 并配置：
+- `GEMINI_API_KEY`
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
